@@ -2,6 +2,8 @@
 
 Deploy, run and debug apps on **Arduino UNO Q** and **VENTUNO Q** from VS Code or the `qboard` CLI. The board needs Python 3 and [Arduino App CLI](https://docs.arduino.cc/software/app-lab/cli/cli). Desktop Arduino App Lab is optional.
 
+QBoard is proprietary. See the [license](https://github.com/aaishikasb/QBoard/blob/main/LICENSE) for permission and attribution requirements before using or redistributing the extension or CLI.
+
 ## Run an app in VS Code
 
 1. In desktop VS Code 1.96 or later, choose **Extensions → Install from VSIX…** and select `qboard.vsix`.
