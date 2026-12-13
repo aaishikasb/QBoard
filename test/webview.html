@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>QBoard log viewer check</title>
+<link rel="stylesheet" href="../media/board.css">
+<body class="output">
+<output id="result">Running…</output>
+<main></main>
+<script>
+  let sent;
+  function acquireVsCodeApi() {
+    return { postMessage(message) { sent = message; } };
+  }
+</script>
+<script src="../media/board.js"></script>
+<script>
+  function assert(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+  const board = { id: 'usb:demo', model: 'UNO Q', host: 'bench' };
+  const stamp = '2026-12-13T10:15:33.100Z';
+  const line = { source: 'Python', time: stamp, message: 'Ready' };
+  const trace = { ...line, message: 'File "/app/python/main.py", line 4', location: { line: 4 } };
+  function stream(lines) {
+    const run = { id: 'sample', startedAt: stamp, board, status: 'Launched', lines };
+    window.dispatchEvent(new MessageEvent('message', { data: { mode: 'logs', board, run, hasApp: true } }));
+  }
+  stream([line, trace]);
+  const link = document.querySelector('#lines button');
+  link.focus();
+  // A rolling buffer can evict a line with the same timestamp as the focused one.
+  stream([trace, { ...line, message: '<img src=x>' }]);
+  assert(document.activeElement === link, 'Streaming dropped keyboard focus');
+  assert(!document.querySelector('#lines img'), 'Board data was parsed as HTML');
+  link.click();
+  assert(sent.action === 'source' && sent.index === 0, 'Link points to an old log index');
+  const input = document.querySelector('#query');
+  input.value = 'missing';
+  input.dispatchEvent(new Event('input'));
+  document.querySelector('#reset').click();
+  assert(document.activeElement === input && document.querySelectorAll('.line').length === 2, 'Filter reset failed');
+  document.querySelector('#result').textContent = 'Passed';
+</script>
+</body>
+</html>

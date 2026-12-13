@@ -1,0 +1,159 @@
+{
+  "name": "qboard",
+  "displayName": "QBoard",
+  "description": "Deploy and run apps, debug Python, and compare runs on Arduino UNO Q and VENTUNO Q.",
+  "publisher": "local",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=20.11"
+  },
+  "categories": [
+    "Other",
+    "Debuggers"
+  ],
+  "main": "./extension/extension.js",
+  "bin": {
+    "qboard": "./bin/qboard.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "extension",
+    "media",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license --out qboard.vsix"
+  },
+  "activationEvents": [
+    "workspaceContains:app.yaml",
+    "workspaceContains:app/app.yaml"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "qboard.choose",
+        "title": "Choose Board",
+        "category": "QBoard",
+        "icon": "$(plug)"
+      },
+      {
+        "command": "qboard.check",
+        "title": "Check App",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.deploy",
+        "title": "Deploy Files",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.run",
+        "title": "Deploy and Run",
+        "category": "QBoard",
+        "icon": "$(play)"
+      },
+      {
+        "command": "qboard.debug",
+        "title": "Debug Python",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.stop",
+        "title": "Stop App",
+        "category": "QBoard",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "qboard.logs",
+        "title": "Follow Board Logs",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.history",
+        "title": "Show Board Logs",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.compare",
+        "title": "Compare Runs",
+        "category": "QBoard"
+      },
+      {
+        "command": "qboard.copy",
+        "title": "Copy Run Context",
+        "category": "QBoard"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "qboard",
+          "title": "QBoard",
+          "icon": "media/board.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "qboardPanel",
+          "title": "Board Logs",
+          "icon": "media/board.svg"
+        }
+      ]
+    },
+    "views": {
+      "qboard": [
+        {
+          "id": "qboard.controls",
+          "name": "QBoard",
+          "type": "webview"
+        }
+      ],
+      "qboardPanel": [
+        {
+          "id": "qboard.output",
+          "name": "Board Logs",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "editor/title": [
+        {
+          "command": "qboard.run",
+          "when": "qboard.hasApp && resourceScheme == file && resourceExtname =~ /\\.(py|ino|yaml)$/",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "QBoard",
+      "properties": {
+        "qboard.adbPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "adb",
+          "description": "Executable path for Android Debug Bridge (ADB)."
+        },
+        "qboard.requireCamera": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Check for a USB video device on the board before deploying or running this app."
+        }
+      }
+    }
+  }
+}

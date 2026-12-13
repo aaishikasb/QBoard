@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light dark;
+  --foreground: var(--vscode-foreground);
+  --accent: var(--vscode-textLink-foreground);
+  --ring: color-mix(in srgb, var(--vscode-focusBorder) 78%, var(--foreground));
+  --error: color-mix(in srgb, var(--vscode-errorForeground) 75%, var(--foreground));
+  --selection: var(--vscode-list-inactiveSelectionBackground);
+  --selection-text: var(--vscode-list-inactiveSelectionForeground, var(--foreground));
+  --border: color-mix(in srgb, var(--vscode-input-foreground) 60%, var(--vscode-input-background));
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; min-inline-size: 0; }
+[hidden] { display: none !important; }
+body {
+  --background: var(--vscode-panel-background);
+  --muted-foreground: color-mix(in srgb, var(--foreground) 82%, var(--background));
+  background: var(--background);
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  color: var(--foreground);
+  font: 400 var(--vscode-font-size)/1.5 var(--vscode-font-family);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.controls { --background: var(--vscode-sideBar-background); }
+button, input, select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+  max-inline-size: 100%;
+  min-block-size: 40px;
+}
+button, .workspace, .picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  text-align: start;
+}
+button { background: transparent; cursor: pointer; }
+button:disabled { cursor: default; color: var(--vscode-disabledForeground); }
+button:focus-visible, input:focus-visible, select:focus-visible, #lines:focus-visible,
+.picker:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: -2px; }
+button.primary:focus-visible { outline-color: var(--vscode-button-foreground); outline-offset: -4px; }
+svg {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+strong, h2, th, .entry-title, [aria-pressed="true"] { font-weight: 600; }
+time, table { font-variant-numeric: tabular-nums; }
+p { margin-block: 8px; max-inline-size: 70ch; text-wrap: pretty; }
+time, p, .detail, .workspace, #host, .pickers label, .filters { color: var(--muted-foreground); }
+[aria-pressed="true"], [aria-current="true"] { background: var(--selection); color: var(--selection-text); }
+[aria-current="true"] :is(time, .detail) { color: inherit; }
+.primary {
+  justify-content: center;
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font-weight: 600;
+}
+.primary:disabled { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+@media (hover: hover) {
+  button:enabled:hover:where(:not([aria-pressed="true"], [aria-current="true"])) {
+    background: var(--vscode-list-hoverBackground);
+    color: var(--vscode-list-hoverForeground, var(--foreground));
+  }
+  button.primary:enabled:hover { background: var(--vscode-button-hoverBackground); color: var(--vscode-button-foreground); }
+}
+button:enabled:active { background: var(--selection); color: var(--selection-text); }
+button.primary:enabled:active {
+  background: var(--vscode-button-hoverBackground);
+  color: var(--vscode-button-foreground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primary:enabled:active { scale: 0.96; }
+}
+@media (forced-colors: active) {
+  [aria-pressed="true"], [aria-current="true"], .primary { background: Highlight; color: HighlightText; }
+  :focus-visible { outline: 2px solid Highlight; }
+}
+
+/* Board and workspace */
+.controls main { padding: 4px 12px 12px; }
+.controls :is(.workspace, #choose, nav button, .entry) { inline-size: 100%; }
+.workspace svg:last-child, #choose svg:last-child { margin-inline-start: auto; }
+#choose { margin-block-end: 8px; }
+#host { display: block; }
+#host:empty { display: none; }
+.row, .toolbar, .tools, .filters, .pickers, .output nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.row { gap: 6px; }
+.row + .row { margin-block-start: 4px; }
+.row button { flex: 1 0 auto; justify-content: center; }
+#stop { flex-grow: 0; }
+.controls nav { margin-block-start: 12px; }
+#error:not(:empty) { margin: 8px; white-space: pre-wrap; }
+#error, .failure { color: var(--foreground); font-weight: 600; }
+h2 { margin: 20px 8px 4px; font-size: 1em; line-height: 1.3; text-wrap: balance; }
+.controls p { margin-inline: 8px; }
+.entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 8px;
+  padding-block: 8px;
+}
+.entry-title { display: flex; align-items: center; gap: 6px; }
+.entry-title svg { color: var(--error); }
+.detail { grid-column: 1 / -1; }
+
+/* Logs and comparison share one toolbar. The panel can be shorter than the controls. */
+.output main { padding: 4px 12px 8px; block-size: 100dvh; display: flex; flex-direction: column; }
+.toolbar { justify-content: space-between; }
+.toolbar, .filters { flex: none; }
+.tools { gap: 8px; }
+.tools button, .output nav button { justify-content: center; padding-inline: 10px; }
+#logview, #comparison { flex: 1 0 8em; min-block-size: 0; overflow: auto; }
+#logview { display: flex; flex-direction: column; }
+.filters, .pickers { gap: 8px 12px; padding-block: 8px; }
+#name { flex: 1 1 28ch; color: var(--foreground); }
+input, select, .picker {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+select, .picker { cursor: pointer; }
+input::placeholder { color: var(--muted-foreground); }
+.filters label { display: flex; align-items: center; gap: 8px; }
+.filters input { inline-size: 16ch; }
+#lines {
+  flex: 1 0 6em;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font: 400 var(--vscode-editor-font-size)/1.6 var(--vscode-editor-font-family);
+  padding-block: 4px;
+}
+#lines :is(p, #reset) { font: 400 var(--vscode-font-size)/1.5 var(--vscode-font-family); }
+.line { display: grid; grid-template-columns: 8ch 7ch minmax(0, 1fr); gap: 2ch; white-space: pre-wrap; }
+.line time { white-space: nowrap; }
+.source { font-weight: 600; }
+button.link {
+  display: block;
+  min-block-size: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--accent);
+  white-space: pre-wrap;
+}
+button#reset { min-block-size: 40px; }
+.pickers { align-items: flex-start; gap: 8px 16px; }
+.pickers label { flex: 1 1 32ch; }
+.picker { position: relative; min-block-size: 40px; margin-block-start: 4px; justify-content: space-between; }
+.picker select { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; opacity: 0; }
+table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; }
+th, td { text-align: end; padding: 4px 8px; }
+th:first-child { text-align: start; padding-inline-start: 0; }
+tr > :last-child { padding-inline-end: 0; }
+th:last-child { inline-size: 18%; }
+tr:first-child th { color: var(--muted-foreground); }
+tr:not(:first-child) th { font-weight: 400; }
+.timing td { font-weight: 600; }
+.timing + tr:not(.timing) > * { padding-block-start: 16px; }
+
+@container (max-width: 520px) {
+  .line { grid-template-columns: auto minmax(0, 1fr); row-gap: 0; padding-block-end: 6px; }
+  .line > :last-child { grid-column: 1 / -1; }
+  #name { flex-basis: 100%; }
+  .filters label { flex: 1 1 16ch; }
+  .filters input { flex: 1; }
+  .tools { gap: 0; }
+  #copyLines span { display: none; }
+  #copyLines { min-inline-size: 40px; }
+  table, tbody { display: block; }
+  tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  tr > :first-child { grid-column: 1 / -1; }
+  tr:first-child th:first-child { display: none; }
+  tr:first-child th:last-child { inline-size: auto; }
+  th, td { padding: 2px; text-align: start; }
+  tr:not(:first-child) th { padding-block-start: 10px; color: var(--muted-foreground); }
+  .timing + tr:not(.timing) td { padding-block-start: 2px; }
+}
+@container (max-width: 240px) {
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  #stop { flex-grow: 1; }
+}
